@@ -1,0 +1,66 @@
+/* Root variables for font smoothing and rendering */
+:root {
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Base styles for anchor tags */
+  a {
+    font-weight: 500;
+    color: #4f46e5; /* Tailwind's indigo-600 */
+    text-decoration: none;
+  }
+  a:hover {
+    color: #4338ca; /* Tailwind's indigo-700 */
+  }
+  
+  /* Global body settings - minimal so Tailwind can control layout */
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: inherit;
+    color: #ffffff;
+    background: linear-gradient(to bottom right, #6366f1, #8b5cf6, #ec4899); /* Tailwind's indigo-500, violet-500, pink-500 */
+  }
+  
+  
+  /* Headings */
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.1;
+    margin: 0;
+  }
+  
+  /* Optional: Smooth default button styles if Tailwind isn’t applied */
+  button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  /* Optional: App container spacing */
+  #app {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  /* Light mode preference */
+  @media (prefers-color-scheme: light) {
+    :root {
+      background-color: #ffffff;
+      color: #1f2937; /* Tailwind's gray-800 */
+    }
+    a:hover {
+      color: #6366f1; /* Tailwind's indigo-500 */
+    }
+  }
+  
