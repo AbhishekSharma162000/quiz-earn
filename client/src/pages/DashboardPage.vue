@@ -49,7 +49,7 @@ const waitForOpponent = async (matchId) => {
   })
 }
 
-const startQuiz = async (category) => {
+const startQuiz = async ({ category, prize }) => {
   const user = JSON.parse(localStorage.getItem('user'))
 
   if (!user || !user.id) {
@@ -57,10 +57,20 @@ const startQuiz = async (category) => {
     return
   }
 
+   // Ensure balance is up-to-date
+   await userStore.fetchUserInfo()
+  const balance = userStore.userInfo?.balance ?? 0
+
+  if (balance < prize) {
+    alert(`Insufficient balance to join quiz. Required: ₹${prize.toFixed(2)}, Available: ₹${balance.toFixed(2)}`)
+    return
+  }
+
   try {
     const res = await matchStore.findMatch({
       userId: user.id,
-      category
+      category,
+      entryFee: prize
     })
 
     const matchId = matchStore.matchId
@@ -136,21 +146,21 @@ const getInitials = (name) => {
         <h3 class="text-h6 font-weight-bold mb-6">Choose Your Category</h3>
         <v-row justify="center" class="mb-8" dense>
           <v-col cols="12" sm="6" md="3">
-            <QuizCard icon="mdi-earth" title="General Knowledge" subtitle="Test your knowledge on a wide range of topics from history to current events." @start-quiz="startQuiz" />
+            <QuizCard icon="mdi-earth" title="General Knowledge" subtitle="Test your knowledge on a wide range of topics from history to current events." :prize="2000" @start-quiz="startQuiz" />
           </v-col>
           <v-col cols="12" sm="6" md="3">
-            <QuizCard icon="mdi-movie-open" title="Movies" subtitle="Lights, camera, action! Test your knowledge of films and cinema." @start-quiz="startQuiz" />
+            <QuizCard icon="mdi-movie-open" title="Movies" subtitle="Lights, camera, action! Test your knowledge of films and cinema." :prize="20" @start-quiz="startQuiz" />
           </v-col>
           <v-col cols="12" sm="6" md="3">
-            <QuizCard icon="mdi-flask" title="Science" subtitle="Explore the wonders of physics, chemistry, biology and more." @start-quiz="startQuiz" />
+            <QuizCard icon="mdi-flask" title="Science" subtitle="Explore the wonders of physics, chemistry, biology and more." :prize="40" @start-quiz="startQuiz" />
           </v-col>
           <v-col cols="12" sm="6" md="3">
-            <QuizCard icon="mdi-soccer" title="Sports" subtitle="From football to cricket, test your sports knowledge here." @start-quiz="startQuiz" />
+            <QuizCard icon="mdi-soccer" title="Sports" subtitle="From football to cricket, test your sports knowledge here." :prize="100" @start-quiz="startQuiz" />
           </v-col>
         </v-row>
 
         <!-- Bottom Options -->
-        <v-row justify="center" class="mb-4" dense>
+        <!--<v-row justify="center" class="mb-4" dense>
           <v-col cols="12" sm="4" md="3">
             <QuizCard icon="mdi-trophy-outline" title="Leaderboard" subtitle="See how you rank against other players." />
           </v-col>
@@ -160,7 +170,7 @@ const getInitials = (name) => {
           <v-col cols="12" sm="4" md="3">
             <QuizCard icon="mdi-gift-outline" title="Refer Friends" subtitle="Code: REF1234567891XXXXWWWR" />
           </v-col>
-        </v-row>
+        </v-row>-->
       </v-container>
     </v-main>
   </v-app>

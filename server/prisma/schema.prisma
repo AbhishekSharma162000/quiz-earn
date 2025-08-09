@@ -24,6 +24,10 @@ model User {
   matchesAsPlayer1 Match[] @relation("Player1")
   matchesAsPlayer2 Match[] @relation("Player2")
   matchesWon       Match[] @relation("Match_winner")
+
+  // 🔁 Relation to MatchResult
+  matchResults MatchResult[] @relation("UserMatchResults")
+  answers          Answer[]
 }
 
 model Match {
@@ -34,10 +38,67 @@ model Match {
   player2Id   Int?
   player1     User     @relation("Player1", fields: [player1Id], references: [id])
   player2     User?    @relation("Player2", fields: [player2Id], references: [id])
+  playerScore   Int?      
+  opponentScore Int?
   winnerId    Int?
   winner      User?    @relation("Match_winner", fields: [winnerId], references: [id])
   entryFee    Float    @default(0)
   totalPot    Float    @default(0)
   platformFee Float    @default(0)
   createdAt   DateTime @default(now())
+
+  results MatchResult[]
+  questions MatchQuestion[]
+  answers   Answer[] 
+}
+
+model Question {
+  id        Int      @id @default(autoincrement())
+  category  String
+  question  String
+  optionA   String
+  optionB   String
+  optionC   String
+  optionD   String
+  correct   String
+  createdAt DateTime @default(now())
+
+  matches MatchQuestion[]
+  answers  Answer[]
+}
+
+model MatchQuestion {
+  id            Int    @id @default(autoincrement())
+  matchId       Int
+  questionId    Int
+  correctAnswer String
+
+  match    Match    @relation(fields: [matchId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
+}
+
+model MatchResult {
+  id       Int @id @default(autoincrement())
+  matchId  Int
+  playerId Int
+  score    Int
+
+  match  Match @relation(fields: [matchId], references: [id])
+  player User  @relation("UserMatchResults", fields: [playerId], references: [id])
+
+  @@unique([matchId, playerId], name: "matchId_playerId")
+}
+
+model Answer {
+  id             Int      @id @default(autoincrement())
+  matchId        Int
+  playerId       Int
+  questionId     Int
+  selectedAnswer String?
+  correctAnswer  String?
+  createdAt      DateTime @default(now())
+
+  match    Match    @relation(fields: [matchId], references: [id])
+  player   User     @relation(fields: [playerId], references: [id])
+  question Question @relation(fields: [questionId], references: [id])
 }

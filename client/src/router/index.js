@@ -13,9 +13,9 @@ const routes = [
     { path: '/dashboard', name: 'Dashboard', component: DashboardPage },
     { path: '/account', name: 'Account', component: AccountPage },
     { path: '/add-funds', name: 'AddFunds', component: AddFundsPage },
-    { path: '/result', name: 'Result', component: ResultPage },
     { path: '/login', name: 'LoginSignup', component: LoginSignupPage },
-    { path: '/quiz/:matchId', name: 'QuizRoom', component: QuizRoomPage, props: true }
+    { path: '/quiz/:matchId', name: 'QuizRoom', component: QuizRoomPage, props: true },
+    { path: '/results/:matchId', name: 'Result', component: ResultPage },
 ]
 
 const router = createRouter({

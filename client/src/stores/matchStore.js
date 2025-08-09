@@ -8,10 +8,11 @@ export const useMatchStore = defineStore('match', {
   }),
 
   actions: {
-    async findMatch({ userId, category }) {
+    async findMatch({ userId, category, entryFee }) {
       const res = await axios.post('/api/v1/matchmaking/join', {
         userId,
-        category
+        category,
+        entryFee
       })
 
       if (res.data.matchId) {
